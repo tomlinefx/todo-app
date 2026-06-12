@@ -1,17 +1,43 @@
-import FilterTabs from './components/FilterTabs'
-import TodoInput from './components/TodoInput'
-import TodoList from './components/TodoList'
-import { useTodos } from './hooks/useTodos'
+import { useDiagnosisSession } from './hooks/useDiagnosisSession'
+import ChatHistory from './components/chat/ChatHistory'
+import ChatInput from './components/chat/ChatInput'
+import SessionControls from './components/chat/SessionControls'
+import ExportControls from './components/ExportControls'
 
 export default function App() {
-  const { filteredTodos, filter, addTodo, toggleTodo, deleteTodo, setFilter } = useTodos()
+  const {
+    messages,
+    sessionStatus,
+    isLoading,
+    summary,
+    sessionStartedAt,
+    startSession,
+    sendUserMessage,
+    endSession,
+  } = useDiagnosisSession()
 
   return (
-    <main>
-      <h1>TODO</h1>
-      <TodoInput onAdd={addTodo} />
-      <FilterTabs filter={filter} onFilterChange={setFilter} />
-      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} />
+    <main className="min-h-screen bg-white flex flex-col max-w-2xl mx-auto">
+      <h1 className="text-2xl font-bold text-center py-6 border-b border-gray-200">
+        自己診断
+      </h1>
+      <ChatHistory messages={messages} />
+      {sessionStatus === 'active' && (
+        <ChatInput onSend={sendUserMessage} disabled={isLoading} />
+      )}
+      <SessionControls
+        sessionStatus={sessionStatus}
+        onStart={startSession}
+        onEnd={endSession}
+        isLoading={isLoading}
+      />
+      {sessionStatus === 'completed' && summary !== null && sessionStartedAt !== null && (
+        <ExportControls
+          messages={messages}
+          summary={summary}
+          sessionDate={sessionStartedAt}
+        />
+      )}
     </main>
   )
 }

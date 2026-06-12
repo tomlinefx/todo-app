@@ -11,6 +11,8 @@
     "test:run": "vitest run"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.104.1",
+    "@react-pdf/renderer": "^4.5.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
